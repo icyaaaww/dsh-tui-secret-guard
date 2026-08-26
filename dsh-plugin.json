@@ -1,0 +1,38 @@
+{
+  "$schema": "https://dsh.community/schemas/dsh-plugin-0.15.json",
+  "manifestVersion": "0.15",
+  "id": "community.dsh-tui.secret-guard",
+  "name": "dsh-TUI Secret Guard",
+  "version": "0.1.0",
+  "facets": {
+    "host": {
+      "entry": "index.js",
+      "apiVersion": "v1alpha1"
+    }
+  },
+  "requires": {
+    "contracts": [
+      {
+        "apiVersion": "tui.dsh/v1alpha1",
+        "kind": "DecisionEvents",
+        "optional": true,
+        "fallback": "scan the latest user message at agent/pre-step before the model request"
+      }
+    ]
+  },
+  "permissions": [
+    {
+      "name": "session.input.intercept",
+      "scope": "tui/input",
+      "reason": "block high-confidence credentials before user input is persisted or sent to a model"
+    }
+  ],
+  "contributes": {
+    "commands": []
+  },
+  "subscriptions": [],
+  "license": "MIT",
+  "source": {
+    "repository": "https://github.com/icyaaaww/dsh-tui-secret-guard"
+  }
+}

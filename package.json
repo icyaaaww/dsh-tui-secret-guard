@@ -1,0 +1,52 @@
+{
+  "name": "dsh-tui-secret-guard",
+  "version": "0.1.0",
+  "description": "Blocks high-confidence secrets before dsh-TUI sends them to a model.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/icyaaaww/dsh-tui-secret-guard.git"
+  },
+  "bugs": {
+    "url": "https://github.com/icyaaaww/dsh-tui-secret-guard/issues"
+  },
+  "homepage": "https://github.com/icyaaaww/dsh-tui-secret-guard#readme",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./dsh-plugin.json": "./dsh-plugin.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "dsh-plugin.json",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": "^22.19 || >=24"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check index.js && node --test",
+    "pack:check": "npm pack --dry-run --json --ignore-scripts"
+  },
+  "license": "MIT",
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "dsh-tui",
+    "secret-scanning",
+    "security"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "^3.18.1"
+  }
+}

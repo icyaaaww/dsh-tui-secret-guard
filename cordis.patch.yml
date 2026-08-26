@@ -1,0 +1,8 @@
+- insert:
+    - id: dsh-tui-secret-guard
+      name: 'dsh-tui-secret-guard'
+      config:
+        enabled: true
+        genericAssignments: true
+        minGenericLength: 24
+        showStatus: true
